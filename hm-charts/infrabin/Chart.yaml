@@ -1,0 +1,6 @@
+apiVersion: v2
+appVersion: fix-envoy-preflight
+description: A Helm chart for Kubernetes
+name: infrabin
+type: application
+version: 0.1.0

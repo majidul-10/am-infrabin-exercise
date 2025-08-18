@@ -1,0 +1,86 @@
+replicaCount: 1
+
+image:
+  repository: maruina/infrabin
+  pullPolicy: IfNotPresent
+  tag: ""
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext: {}
+
+securityContext: {}
+
+service:
+  type: ClusterIP
+  port: 8080
+  name: http
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: infrabin.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+serviceMonitor:
+  enabled: true
+  portName: http
+  path: /metrics
+  interval: 30s
+  scheme: http
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: infrabin.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+networkPolicy:
+  enabled: true
+  allowedNamespaces:
+    - ingress-nginx
+    - prometheus
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+  name: infrabin-svc

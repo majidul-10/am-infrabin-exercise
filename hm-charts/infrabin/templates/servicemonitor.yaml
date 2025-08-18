@@ -1,0 +1,22 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: infrabin-servicemonitor
+  namespace: infrabin
+  labels:
+    app.kubernetes.io/name: infrabin
+    app.kubernetes.io/instance: infrabin
+    release: prometheus
+spec:
+  namespaceSelector:
+    matchNames:
+      - infrabin
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: infrabin
+      app.kubernetes.io/instance: infrabin
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+      scheme: http
